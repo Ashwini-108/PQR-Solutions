@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PQR SOLUTIONS - Medical Equipment</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f8f8f8;
+      color: #333;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #d3d3d3; /* Light Grey */
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav img.logo {
+      height: 50px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links li {
+      display: inline;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: purple;
+    }
+     nav h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 20px;
+    }
+    nav ul li {
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    /* Mobile menu */
+    .menu-toggle {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: #d3d3d3;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        padding: 10px;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    /* Hero Section */
+    header {
+      position: relative;
+      text-align: center;
+      color: rgb(253, 251, 251);
+    }
+
+    header img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      filter: brightness(0.6);
+    }
+
+    header .hero-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      animation: slideIn 1.5s ease-out;
+    }
+
+    header h2 {
+      font-size: 2.2em;
+      margin: 0;
+    }
+
+    header p {
+      font-size: 1.2em;
+      margin-top: 10px;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translate(100%, -50%);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+      }
+    }
+    /* Section styling */
+    section {
+      padding: 80px 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    #about h3, #products h3, #contact h3 {
+      font-size: 28px;
+      color: #4b0082;
+      margin-bottom: 20px;
+    }
+
+    /* Highlight Box */
+    .highlight-box {
+      background: #fff;
+      border-top: 5px solid #4b0082;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      animation: slideInRight 1.5s ease forwards;
+    }
+    .highlight-boxpro {
+      background: #fff;
+      border-right: 5px solid #4b0082;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      animation: slideInRight 1.5s ease forwards;
+    }
+    .highlight-boxbott {
+      background: #fff;
+      border-left: 5px solid #4b0082;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      animation: slideInRight 1.5s ease forwards;
+    }
+     .highlight-boxbottom {
+      background: #fff;
+      border-bottom: 5px solid #4b0082;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      animation: slideInRight 1.5s ease forwards;
+    }
+
+
+    /* Products Section */
+    #products {
+      padding: 40px;
+      background: #fff;
+    }
+
+    #products h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: purple;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .product-box {
+      background: #eee;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: center;
+      min-height: 150px;
+    }
+
+    .product-box:hover {
+      background: #c6a0f6;
+      color: rgb(255, 255, 255);
+      transform: translateY(-5px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .product-items {
+      display: none;
+      margin-top: 10px;
+      text-align: left;
+      font-weight: normal;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .product-box:hover .product-items {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+   /* Contact Section */
+#contact {
+  padding: 50px 20px;
+  background: #ffffff;
+  text-align: center;
+  border-top: 3px solid #e0e0e0;
+}
+
+#contact h2 {
+  color: purple;
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+/* Flex container for 3 columns */
+.contact-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-box {
+  flex: 1;
+  min-width: 220px;
+}
+
+.contact-box h3 {
+  color: purple;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  border-bottom: 2px solid purple;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.contact-box p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #444;
+}
+
+.contact-box a {
+  color: #6a0dad;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.contact-box a:hover {
+  text-decoration: underline;
+  color: #4b0082;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .contact-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .contact-box {
+    margin-bottom: 25px;
+  }
+}
+
+
+    footer {
+      background: #333;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <img src="./pqrslogo.png" alt="PQR SOLUTIONS" class="logo">
+    <span class="menu-toggle">☰</span>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <br>
+
+  <!-- Hero Section -->
+  <header id="home">
+    <br>
+    <img src="./biomedical.jpg" alt="Medical Equipment">
+    <div class="hero-text">
+      <h2>Reliable Medical Equipment for Better Healthcare</h2>
+      <p>At <strong>PQR SOLUTIONS</strong>, we provide trusted, innovative, and affordable medical equipment designed to meet the needs of hospitals, clinics, diagnostic centers, and home care providers.</p>
+    </div>
+  </header>
+  <br>
+   <!-- About -->
+  <section id="about" class="highlight-box">
+    <h3>About Us</h3>
+    <p>PQR SOLUTIONS was founded with the vision of making advanced healthcare equipment accessible to everyone. With a strong supplier network and an experienced team, we deliver high-quality medical products backed by excellent customer service and value-driven pricing.</p>
+    <div class="highlight-boxpro">
+      <h4>Why Choose Us?</h4>
+      <ul>
+        <li>Authorized dealer for trusted global brands</li>
+        <li>Proven experience serving hospitals, labs, clinics & home patients</li>
+        <li>Dedicated after-sales support and technical assistance</li>
+      </ul>
+    </div>
+  </section>
+
+   <br>
+  <!-- Products -->
+  <section id="products" class="highlight-boxbott">
+    <h2>Our Products</h2>
+    <div class="products">
+      <div class="product-box">
+        Diagnostic Equipment
+        <div class="product-items">
+          <p>• Digital BP Monitors</p>
+          <p>• ECG Machines</p>
+          <p>• Pulse Oximeters</p>
+          <p>• Thermometers</p>
+          <p>• Glucometers</p>
+        </div>
+      </div>
+      <div class="product-box">
+        ICU & Hospital Equipment
+        <div class="product-items">
+          <p>• Patient Monitors</p>
+          <p>• ICU Beds</p>
+          <p>• Ventilators</p>
+          <p>• Suction Machines</p>
+          <p>• Syringe Pumps</p>
+        </div>
+      </div>
+      <div class="product-box">
+        Mobility & Homecare
+        <div class="product-items">
+          <p>• Oxygen Concentrators</p>
+          <p>• Wheelchairs & Walkers</p>
+          <p>• CPAP & BiPAP Machines</p>
+          <p>• Nebulizers</p>
+          <p>• Commode Chairs</p>
+        </div>
+      </div>
+      <div class="product-box">
+        Surgical Instruments
+        <div class="product-items">
+          <p>• OT Tables & Lights</p>
+          <p>• Surgical Kits</p>
+          <p>• Autoclaves</p>
+          <p>• Instruments for Surgery</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <br>
+    <section id="partner" style="background:#fff; padding:40px 20px; text-align:center; border-top:3px solid #e0e0e0;">
+    <h2 style="color:purple; margin-bottom:20px;">Authorized Partner</h2>
+    <img src="./lenvitz.png" alt="Authorized Partner Logo" style="height:80px; width:auto;">
+    <!-- <p style="margin-top:15px; font-size:1.1rem; color:#444;">
+      Proudly serving as an <strong>Authorized Partner</strong> for trusted global medical equipment brands.
+    </p> -->
+  </section>
+  <br>
+  <!-- Contact -->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <div class="contact-container">
+    
+    <!-- Left -->
+    <div class="contact-box">
+      <h3>Address</h3>
+      <p>
+        No. 59/22, 2nd floor, 5th Cross, Kamakya Layout, wBSK 3rd Stage, Bengaluru - 560085
+      </p>
+    </div>
+    
+    <!-- Center -->
+    <div class="contact-box">
+      <h3>Phone</h3>
+      <p>
+        <a href="tel:+919535363678">+91 95353 63678</a><br>
+        <a href="tel:+919483316769">+91 94833 16769</a>
+      </p>
+    </div>
+    
+    <!-- Right -->
+    <div class="contact-box">
+      <h3>Email</h3>
+      <p>
+        <a href="mailto:info@pqrsolution.in">info@pqrsolution.in</a><br>
+        <a href="mailto:pqrs.blr@gmail.com">pqrs.blr@gmail.com</a>
+      </p>
+    </div>
+
+  </div>
+</section>
+
+  <br>
+  <!-- Footer -->
+  <footer>
+  © 2025 PQR SOLUTIONS. All rights reserved. | Built by <a href="https://stepaheadxcellence.com" target="_blank" style="text-decoration: none; color: #007BFF;">StepAhead</a>
+</footer>
+
+  <script>
+    // Mobile menu toggle
+    const toggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    toggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+  </script>
+</body>
+</html>
